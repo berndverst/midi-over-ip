@@ -1,0 +1,5 @@
+#!/bin/sh
+APP_BASE_NAME=${0##*/}
+GRADLE_USER_HOME="${GRADLE_USER_HOME:-${HOME}/.gradle}"
+
+exec "$(command -v java)" -Xmx64m -Xms64m -classpath "gradle/wrapper/gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain "$@"

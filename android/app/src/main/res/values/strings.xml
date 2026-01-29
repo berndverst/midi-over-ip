@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MIDI over IP</string>
+    <string name="select_device">Select MIDI Device</string>
+    <string name="no_devices">No USB MIDI devices connected</string>
+    <string name="status">Status</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="advertising">Advertising on network</string>
+    <string name="connected">Connected</string>
+    <string name="start_server">Start Server</string>
+    <string name="stop_server">Stop Server</string>
+    <string name="device_name">Device Name:</string>
+    <string name="server_port">Server Port: 5004</string>
+</resources>
