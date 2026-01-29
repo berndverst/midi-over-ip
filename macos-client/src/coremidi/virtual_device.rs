@@ -1,6 +1,8 @@
 use anyhow::Result;
-use coremidi::{Client, Sources, Destinations, PacketBuffer, EventList};
-use tracing::{info, error};
+use tracing::info;
+
+#[cfg(target_os = "macos")]
+use coremidi::{Client, Sources, Destinations, PacketBuffer};
 
 #[cfg(target_os = "macos")]
 pub struct VirtualMidiDevice {

@@ -139,13 +139,14 @@ impl AppleMidiClient {
     }
     
     pub async fn receive_midi_packet(&mut self) -> Result<Option<RtpMidiPacket>> {
-        let mut buf = vec![0u8; 1500];
+        let mut data_buf = vec![0u8; 1500];
+        let mut control_buf = vec![0u8; 1500];
         
         tokio::select! {
-            result = self.data_socket.recv_from(&mut buf) => {
+            result = self.data_socket.recv_from(&mut data_buf) => {
                 let (len, _addr) = result?;
                 
-                match RtpMidiPacket::parse(&buf[..len]) {
+                match RtpMidiPacket::parse(&data_buf[..len]) {
                     Ok(packet) => Ok(Some(packet)),
                     Err(ProtocolError::InvalidPayloadType) => {
                         // Might be a control packet on data port
@@ -157,9 +158,9 @@ impl AppleMidiClient {
                     }
                 }
             }
-            result = self.control_socket.recv_from(&mut buf) => {
+            result = self.control_socket.recv_from(&mut control_buf) => {
                 let (len, _addr) = result?;
-                self.process_control_packet(&buf[..len])?;
+                self.process_control_packet(&control_buf[..len])?;
                 Ok(None)
             }
         }
